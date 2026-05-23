@@ -1,0 +1,7 @@
+runpod
+sentence-transformers>=2.7.0
+torch
+transformers
+scikit-learn
+numpy
+requests
