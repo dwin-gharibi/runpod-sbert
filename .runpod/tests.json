@@ -1,0 +1,191 @@
+{
+  "tests": [
+    {
+      "name": "embed_basic",
+      "input": {
+        "tasks": ["embed"],
+        "texts": [
+          "The quick brown fox jumps over the lazy dog.",
+          "Machine learning is a subfield of artificial intelligence.",
+          "Paris is the capital of France.",
+          "Embeddings turn text into vectors for similarity search.",
+          "Cats are small carnivorous mammals."
+        ],
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "normalize": true,
+        "batch_size": 16
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "similarity_matrix",
+      "input": {
+        "tasks": ["similarity"],
+        "texts": [
+          "A man is eating a piece of bread.",
+          "Someone is playing the guitar."
+        ],
+        "texts_b": [
+          "A man eats food.",
+          "A guitarist performs on stage.",
+          "A car drives on the road."
+        ],
+        "model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "rerank_query_candidates",
+      "input": {
+        "tasks": ["rerank"],
+        "query": "How does photosynthesis work in plants?",
+        "candidates": [
+          "Plants convert sunlight, water, and carbon dioxide into glucose and oxygen via photosynthesis.",
+          "Quantum entanglement is a phenomenon in quantum mechanics.",
+          "Photosynthesis happens primarily in the chloroplasts of leaves.",
+          "The mitochondria is the powerhouse of the cell.",
+          "Sunlight is absorbed by chlorophyll to drive photosynthesis."
+        ],
+        "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "top_k": 3
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "search_top3_from_corpus",
+      "input": {
+        "tasks": ["search"],
+        "query": "renewable energy sources",
+        "corpus": [
+          "Solar panels convert sunlight into electricity.",
+          "Wind turbines harvest kinetic energy from wind.",
+          "Coal is a fossil fuel formed over millions of years.",
+          "Hydroelectric dams generate power from flowing water.",
+          "Pizza is a popular Italian dish.",
+          "Geothermal plants use heat from the Earth's interior.",
+          "The novel was published in 1984.",
+          "Biomass energy comes from organic matter.",
+          "Nuclear reactors use fission to produce energy.",
+          "The Eiffel Tower is in Paris."
+        ],
+        "top_k": 3,
+        "model": "BAAI/bge-base-en-v1.5"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "cluster_12_into_3",
+      "input": {
+        "tasks": ["cluster"],
+        "texts": [
+          "The cat sat on the mat.",
+          "A dog chased the ball.",
+          "Kittens are baby cats.",
+          "Puppies love to play fetch.",
+          "Python is a programming language.",
+          "JavaScript runs in browsers.",
+          "Go is a compiled language from Google.",
+          "Rust focuses on memory safety.",
+          "Pizza is delicious.",
+          "Sushi originated in Japan.",
+          "Tacos are a Mexican dish.",
+          "Pasta is a staple of Italian cuisine."
+        ],
+        "n_clusters": 3,
+        "model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "search_then_rerank_chain",
+      "input": {
+        "tasks": ["search", "rerank"],
+        "query": "How do neural networks learn from data?",
+        "corpus": [
+          "Neural networks learn by adjusting weights via backpropagation.",
+          "Gradient descent minimizes a loss function during training.",
+          "Random forests are an ensemble learning method.",
+          "Convolutional layers extract spatial features in images.",
+          "SQL is used to query relational databases.",
+          "The Adam optimizer adapts learning rates per parameter.",
+          "Decision trees split data along feature thresholds.",
+          "Transformers use self-attention to model sequences.",
+          "Coffee originated in Ethiopia.",
+          "Linear regression fits a line through data points."
+        ],
+        "top_k": 5,
+        "model": "BAAI/bge-base-en-v1.5",
+        "reranker_model": "BAAI/bge-reranker-base"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "bge_prompt_prefixes",
+      "input": {
+        "tasks": ["search"],
+        "query": "What is reinforcement learning?",
+        "corpus": [
+          "Reinforcement learning trains agents via rewards and penalties.",
+          "Supervised learning uses labeled examples.",
+          "Q-learning is an off-policy reinforcement learning algorithm.",
+          "Unsupervised methods find structure without labels."
+        ],
+        "top_k": 2,
+        "model": "BAAI/bge-base-en-v1.5",
+        "prompt_query": "Represent this sentence for searching relevant passages: ",
+        "prompt_passage": ""
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "multilingual_es_en",
+      "input": {
+        "tasks": ["similarity"],
+        "texts": [
+          "Hello, how are you?",
+          "The sky is blue."
+        ],
+        "texts_b": [
+          "Hola, como estas?",
+          "El cielo es azul.",
+          "Me gusta el cafe."
+        ],
+        "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "embed_with_e5_prefix",
+      "input": {
+        "tasks": ["embed"],
+        "texts": ["The cat slept on the windowsill."],
+        "model": "intfloat/e5-small-v2"
+      },
+      "timeout": 180000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "SBERT_MODEL",
+        "value": "BAAI/bge-base-en-v1.5"
+      },
+      {
+        "key": "SBERT_RERANKER",
+        "value": "BAAI/bge-reranker-base"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
